@@ -1,5 +1,5 @@
 import unittest
-from main import fizzbuzz, is_prime, are_anagrams,convert_temperature,is_valid_password
+from main import fizzbuzz, is_prime, are_anagrams,convert_temperature,is_valid_password, is_palindrome
 
 class TestFizzBuzz(unittest.TestCase):
     def test_fizzbuzz(self):
@@ -43,6 +43,16 @@ class PasswordValidator(unittest.TestCase):
       self.assertEqual(is_valid_password("A1234567890"), False) 
       self.assertEqual(is_valid_password("A@123456"), False) 
       self.assertEqual(is_valid_password("A#123456"), False) 
+
+class IsPalindrome(unittest.TestCase):
+   def test_Palindrome(self):
+      self.assertEqual(is_palindrome(""),False ) 
+      self.assertEqual(is_palindrome("HeLLo"),False ) 
+      self.assertEqual(is_palindrome("HeL_@"),False ) 
+      self.assertEqual(is_palindrome("hello"),False ) 
+      self.assertEqual(is_palindrome("racecar"),True ) 
+
+      
 
 
 

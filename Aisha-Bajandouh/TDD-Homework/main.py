@@ -15,6 +15,27 @@ def fizzbuzz(n):
     return str(n)
  
 #2 
+def is_palindrome(s: str) -> bool:
+    import re 
+    last_indx = len(s)-1
+    line = len(s)//2
+    for i in range(0, line):
+        if s[i] != s[last_indx-i]:
+            return False
+        return True
+    
+    if s == "":
+        return False 
+    elif len(s) < 1:
+        return False
+    elif s.lower() and s.upper():
+        return False
+    elif s == re.sub(r'[\W_]+', '', s).lower():
+            return False 
+  
+    
+    
+    
 
 #3
 def is_prime(n: int) -> bool:

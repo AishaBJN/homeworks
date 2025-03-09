@@ -48,7 +48,7 @@ console.log('Exercise 3 Result:', isCharAVowel("a"));
 //Exercise 4
 function generateEmail(name , domain){
  
-    return (name + domain )
+    return (name + "@" + domain )
 } 
 console.log('Exercise 4 Result:', generateEmail("johnsmith", "example.com"));
 
