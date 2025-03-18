@@ -69,3 +69,4 @@ WHERE cities.name = 'Serra';
 SELECT * FROM cities where population = 91084
 
 -- We're counting on you, gumshoe. Find out where she's headed, send us the info, and we'll be sure to meet her at the gates with bells on.
+--she is at santa monica, california USA 
