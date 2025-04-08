@@ -1,0 +1,33 @@
+<h1>{% if object %}Edit{% else %}Create{% endif %} Plant</h1>
+<form method="post">
+
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <!-- ref(openai)-->
+    <button type="button" onclick="setCurrentDateTime()">Set Current Time</button>
+    <button type="submit">Save</button>
+  </form>
+  
+ <!-- ref(openai)-->
+  <script>
+    function setCurrentDateTime() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+    const formatted = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+
+    const field = document.getElementById("id_last_watring");
+    if (field) {
+      field.value = formatted;
+    } else {
+      console.error("Field with id 'id_last_watring' not found.");
+    }
+  }
+  </script>

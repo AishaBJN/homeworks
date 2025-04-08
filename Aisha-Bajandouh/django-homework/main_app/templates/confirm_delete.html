@@ -1,0 +1,8 @@
+<h1>Are you sure want to delete {{ object.type }}</h1>
+<form method="post">
+    {% csrf_token %}
+    
+    <button type="submit">Confirm</button>
+  </form>
+
+<a href="{% url 'plant_detail' object.pk %}">Cancel</a> 

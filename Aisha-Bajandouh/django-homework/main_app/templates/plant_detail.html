@@ -1,0 +1,8 @@
+<h1>Single Plant Page</h1>
+
+<h1>{{ plant.type }} </h1> 
+<h2> How to water it:</h2> 
+ <p>{{ plant.watering }}</p>
+
+ <a href="{% url 'plant_update' plant.pk%}">Edit</a>
+ <a href="{% url 'plant_delete' plant.pk%}">Delete</a>
