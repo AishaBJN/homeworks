@@ -1,8 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
 <h1>Single Plant Page</h1>
 
 <h1>{{ plant.type }} </h1> 
+
+<h2> {{ plant.get_in_out_display }}</h2>
 <h2> How to water it:</h2> 
- <p>{{ plant.watering }}</p>
+ <h3>{{ plant.watering }}</h3>
 
  <a href="{% url 'plant_update' plant.pk%}">Edit</a>
  <a href="{% url 'plant_delete' plant.pk%}">Delete</a>
+ 
+ <form action="{% url 'add_plant' plant.id %}" method="post">
+    {% csrf_token %}
+    {{ last_watring_form.as_p }}
+    <input type="submit" value="Add watering Date">
+    <button type="submit">Save</button>
+</form>
+
+<table class="striped">
+    <thead> 
+
+        <tr>
+            <th>Date</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for water in plant.lastwatring_set.all %}
+        <tr>
+            <td>{{ water.date }}</td>
+        </tr>
+        {% endfor %}
+</table>
+
+
+<script>
+    const dateElement = document.querySelector('#id_date')
+    M.Datepicker.init(dateElement, {
+        // ISO Date
+        format: 'yyyy-mm-dd',
+        defaultDate: new Date(),
+        setDefaultDate: true,
+        autoClose: true
+    })
+
+
+
+</script>
+
+{% endblock %}

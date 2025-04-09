@@ -1,3 +1,6 @@
+{% extends 'base.html' %}
+
+{% block content %}
 <h1>Are you sure want to delete {{ object.type }}</h1>
 <form method="post">
     {% csrf_token %}
@@ -6,3 +9,4 @@
   </form>
 
 <a href="{% url 'plant_detail' object.pk %}">Cancel</a> 
+{% endblock %}

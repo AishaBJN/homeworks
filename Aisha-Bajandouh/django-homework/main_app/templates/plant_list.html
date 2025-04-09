@@ -6,18 +6,21 @@
     <title>Document</title>
 </head>
 <body>
+    {% extends 'base.html' %}
+    {% block content %}
     <h1>All Plants</h1>
     <ul>
         {% for plant in plants %}
         <li>
             <a href= "{% url 'plant_detail' plant.pk %}"><h2>{{ plant.type }}</h2></a>
             <p>watering: {{ plant.watering }}</p>
-            <p>last watring: {{ plant.last_watring }}</p>
+            <p>In or Out: {{ plant.get_in_out_display }}</p>
             <p>temperature: {{ plant.temperature }}</p>
         </li>
         {% empty %}
         <h2>There are no plants</h2>
         {% endfor %}
     </ul>
+    {% endblock %}
 </body>
 </html>
