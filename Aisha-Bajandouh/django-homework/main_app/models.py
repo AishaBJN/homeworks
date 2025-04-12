@@ -1,4 +1,13 @@
 from django.db import models
+
+class Tools(models.Model):
+    name = models.CharField(max_length=50)
+    purpose = models.TextField(max_length=500)
+
+    def __str__(self):
+        return self.name
+    
+
 class Plant(models.Model):
     IN_OUT = [
         ('I', 'Indoor'),
@@ -13,7 +22,9 @@ class Plant(models.Model):
         choices= IN_OUT,
         default= IN_OUT[0][0] #we could put 'B' but this will update if we change the meals Tuple 
 
-    )    
+    )   
+
+    tools = models.ManyToManyField(Tools) 
 
     def __str__(self):
         return f"{self.type}"

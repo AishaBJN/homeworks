@@ -1,11 +1,19 @@
 from django.shortcuts import render, redirect
 from django.views.generic import ListView, DetailView, CreateView
 from django.views.generic.edit import UpdateView, DeleteView
-from .models import Plant
+from .models import Plant, Tools
 from django.urls import reverse_lazy
 from .form import LastWatringPlant 
 
+def assoc_tool(request, tool_id, plant_id):
+    #add the toy_id to the cat.toys 
+    Plant.objects.get(id= plant_id).tools.add(tool_id)
+    return redirect('plant_detail', plant_id= plant_id)
 
+def dessoc_tool(request, tool_id, plant_id):
+    #add the toy_id to the cat.toys 
+    Plant.objects.get(id= plant_id).tools.remove(tool_id)
+    return redirect('plant_detail', plant_id= plant_id)
 
 # Create your views here.
 class PlantView(ListView):
@@ -22,9 +30,14 @@ class PlantView(ListView):
 def plant_detail_view(request, plant_id): #cat_id is whatever we put in the params in urls.py
     plant = Plant.objects.get(id=plant_id)
     last_watring_form = LastWatringPlant()
+
+    tools_plant_dose_not_have = Tools.objects.exclude(id__in = plant.tools.all().values_list('id'))
+
     return render(request, 'plant_detail.html', {
         # The context sends the data to the template
-        'plant': plant, 'last_watring_form': last_watring_form
+        'plant': plant,
+        'last_watring_form': last_watring_form,
+        'tools_plant_dose_not_have' :  tools_plant_dose_not_have
     })
 
 def add_plant(request, plant_id):
@@ -37,6 +50,9 @@ def add_plant(request, plant_id):
         new_plant.plant_id = plant_id
         new_plant.save()
     return redirect('plant_detail', plant_id = plant_id)
+
+
+
 
 class CreatePlantView(CreateView):
     model = Plant 

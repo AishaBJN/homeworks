@@ -35,6 +35,41 @@
         {% endfor %}
 </table>
 
+{% if plant.tools.count %}
+<h4>Tools</h4>
+{% for tool in plant.tools.all %}
+<h5>{{ tool.name }}</h5> <p> It's Purpose  {{ tool.purpose }} </p>
+
+<form method="post" action="{% url 'dessoc_tool' plant.id  tool.id%}">
+    {% csrf_token %}
+    <button type="submit">Remove Tool</button>
+
+</form>
+
+{% endfor %}
+
+{% else %}
+<h4>No Tools</h4>
+{% endif %}
+
+<!--   #################################### -->
+{% if tools_plant_dose_not_have.count %}
+    <h4>Available Tools:</h4>
+    {% for tool in tools_plant_dose_not_have %}
+        <p>{{ tool.name }}</p>
+
+        <form method="post" action="{% url 'assoc_tool' plant.id  tool.id%}">
+            {% csrf_token %}
+            <button type="submit">Add Tool</button>
+
+        </form>
+      
+    {% endfor %}
+
+{% else %}
+    <h4>No available tools!</h4>
+{% endif %}
+<!--##########################################-->
 
 <script>
     const dateElement = document.querySelector('#id_date')
