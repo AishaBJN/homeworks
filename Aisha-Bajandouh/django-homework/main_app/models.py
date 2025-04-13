@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 class Tools(models.Model):
     name = models.CharField(max_length=50)
@@ -25,6 +26,8 @@ class Plant(models.Model):
     )   
 
     tools = models.ManyToManyField(Tools) 
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
 
     def __str__(self):
         return f"{self.type}"
