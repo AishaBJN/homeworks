@@ -1,0 +1,82 @@
+body{
+    background-color:#ece2b1;
+}
+
+.btn{
+    color: black;
+    background-color: antiquewhite;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+
+
+
+h1{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 70px;
+    text-align: center;
+    color:brown;
+}
+
+h2{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 50px;
+    padding-left: 10px;
+    color:chocolate;
+
+    
+
+}
+h4{
+    background-color: #cae4c5;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 40px;
+    padding-left: 10px;
+    color:black; 
+}
+
+h3{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 35px;
+    padding-left: 10px;
+    color:black;  
+}
+p{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+    padding-left: 10px;
+    color:black; 
+}
+
+.modify{
+    font-family: Georgia, serif;
+    font-size: 15px;
+    padding: 5px;
+    color:coral;
+    text-decoration: underline;
+}
+
+tr{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 18px;
+    padding-left: 10px;
+}
+nav a {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    padding: 5px;
+}
+
+.active{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 15px;
+    color:darkslategrey;
+   
+}
+
+li{
+
+    padding-left: 30px;
+    text-align: left;
+    background-color:#cae4c5;
+}

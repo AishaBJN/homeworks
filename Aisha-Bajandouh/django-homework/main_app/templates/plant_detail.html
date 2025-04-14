@@ -9,14 +9,13 @@
 <h2> How to water it:</h2> 
  <h3>{{ plant.watering }}</h3>
 
- <a href="{% url 'plant_update' plant.pk%}">Edit</a>
- <a href="{% url 'plant_delete' plant.pk%}">Delete</a>
+ <a class="modify" href="{% url 'plant_update' plant.pk%}">Edit</a>
+ <a class="modify" href="{% url 'plant_delete' plant.pk%}">Delete</a>
  
  <form action="{% url 'add_plant' plant.id %}" method="post">
     {% csrf_token %}
     {{ last_watring_form.as_p }}
     <input type="submit" value="Add watering Date">
-    <button type="submit">Save</button>
 </form>
 
 <table class="striped">
