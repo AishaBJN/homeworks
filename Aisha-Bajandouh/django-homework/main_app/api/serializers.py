@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from main_app.models import Plant, Tools
+from main_app.models import Plant, Tools, LastWatring
 
 
 class PlantSerializers(serializers.ModelSerializer):
@@ -12,3 +12,14 @@ class PlantSerializers(serializers.ModelSerializer):
     class Meta:
           model = Plant
           fields = '__all__'
+
+class WatringSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LastWatring
+        fields = '__all__'
+
+
+class ToolSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tools
+        fields = '__all__'
