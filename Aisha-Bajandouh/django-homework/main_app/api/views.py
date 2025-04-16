@@ -1,10 +1,50 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework_simplejwt.tokens import RefreshToken
 from main_app.models import Plant , Tools
 from .serializers import PlantSerializers, WatringSerializer, ToolSerializer
 from django.shortcuts import get_object_or_404
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+
+
+class SignUpView(APIView):
+    permission_classes=[AllowAny]
+    #when we recieve a POST reqiest with username, email, passwoed. Create a new user 
+    def post(self, request):
+        #using .get will not error if there's no username
+    
+        username = request.data.get('username')
+        email = request.data.get('email')
+        password = request.data.get('password')
+
+        try: 
+            validate_password(password)
+       
+        except ValidationError as err:
+            return Response({'error': err.message}, status=400)
+        # actually create the user 
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        # create an access and refresh token for the user and send this in a response 
+        tokens= RefreshToken.for_user(user)
+        return Response(
+            {
+                "refresh": str(tokens),
+                "access": str(tokens.access_token)
+            },
+            status=201
+        )
+
+
 
 
 class ToolListAPI(APIView):
@@ -23,6 +63,7 @@ class ToolListAPI(APIView):
 
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def add_tool_to_plant(request, plant_id, tool_id):
     try:
         plant = Plant.objects.get(pk=plant_id)
@@ -39,6 +80,7 @@ def add_tool_to_plant(request, plant_id, tool_id):
     
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def remove_tool_to_plant(request, plant_id, tool_id):
     try:
         plant = Plant.objects.get(pk=plant_id)
@@ -59,8 +101,11 @@ def remove_tool_to_plant(request, plant_id, tool_id):
 
 
 class PlantListAPI(APIView):
+    permission_classes = [IsAuthenticated]
+
+
     def get(self, request):
-     plants = Plant.objects.all()
+     plants = Plant.objects.filter(user=request.user)
      serializer = PlantSerializers(plants, many= True )
      return Response(serializer.data)
     
