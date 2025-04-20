@@ -39,7 +39,11 @@ body{
 
 .card {
   padding: 2em;
+  border: 1px solid #ddd;
+
+
 }
+
 
 .read-the-docs {
   color: #888;

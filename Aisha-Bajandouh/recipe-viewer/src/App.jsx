@@ -8,6 +8,7 @@ const App = () => {
       
       <div>
       <h1>Welcome To My Recipes</h1>
+
         {recipes.map((recipe) => (
           <div className="card" key={recipe.id}>
             <img src={recipe.imageUrl} alt={recipe.name} className="recipe-image" />
